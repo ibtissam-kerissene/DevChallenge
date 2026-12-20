@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: devchallenge
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: omario112004
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d devchallenge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: devchallenge
+      DB_USER: postgres
+      DB_PASSWORD: omario112004
+      JWT_SECRET: ${JWT_SECRET:-change-moi-secret-jwt-tres-long-0123456789abcdef}
+      JWT_EXPIRATION_HOURS: "8"
+      ADMIN_EMAIL: admin@devchallenge.local
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "9080:9080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

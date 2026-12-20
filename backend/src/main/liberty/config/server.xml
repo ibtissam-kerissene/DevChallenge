@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="DevChallenge">
+
+    <featureManager>
+<feature>webProfile-10.0</feature>
+    </featureManager>
+    <variable name="DB_HOST" defaultValue="localhost"/>
+    <variable name="DB_PORT" defaultValue="5432"/>
+    <variable name="DB_NAME" defaultValue="devchallenge"/>
+    <variable name="DB_USER" defaultValue="postgres"/>
+    <variable name="DB_PASSWORD" defaultValue="omario112004"/>
+
+    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443"/>
+
+    <library id="postgresLib">
+        <fileset dir="${server.config.dir}/lib" includes="*.jar"/>
+    </library>
+
+    <dataSource id="devchallengeDS" jndiName="jdbc/devchallenge">
+        <jdbcDriver libraryRef="postgresLib"/>
+        <properties.postgresql serverName="${DB_HOST}" portNumber="${DB_PORT}"
+                               databaseName="${DB_NAME}" user="${DB_USER}" password="${DB_PASSWORD}"/>
+        <connectionManager maxPoolSize="30" minPoolSize="2"/>
+    </dataSource>
+
+    <webApplication location="devchallenge.war" contextRoot="/"/>
+
+    <applicationManager autoExpand="true"/>
+</server>
