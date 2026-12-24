@@ -156,6 +156,7 @@ public final class Dtos {
         public LocalDateTime dateModification;
         public Double noteFinale;
         public Integer nbEvaluations;
+        public List<EvaluationDto> evaluations;
 
         public EvaluationDto maEvaluation;
     }

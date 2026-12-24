@@ -41,10 +41,4 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => useContext(AuthContext)
 
-export const homeFor = (role) =>
-  ({
-    ADMIN: '/admin/competitions',
-    ORGANISATEUR: '/organisateur/competitions',
-    PARTICIPANT: '/participant/competitions',
-    JURY: '/jury/invitations',
-  })[role] || '/login'
+export const homeFor = () => '/'

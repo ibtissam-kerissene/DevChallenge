@@ -1,14 +1,6 @@
+// Client HTTP minimal pour l'API REST CodeArena (JSON + jeton JWT).
 
-const TOKEN_KEY = 'devchallenge_token'
-
-export class ApiError extends Error {
-  constructor(message, { status = 0, body = null, cause } = {}) {
-    super(message, cause === undefined ? undefined : { cause })
-    this.name = 'ApiError'
-    this.status = status
-    this.body = body
-  }
-}
+const TOKEN_KEY = 'codearena_token'
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
@@ -34,20 +26,11 @@ async function request(method, path, body) {
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
-  } catch (cause) {
-    throw new ApiError('Serveur injoignable. Vérifiez que le backend est démarré.', { cause })
+  } catch {
+    throw new Error('Serveur injoignable. Vérifiez que le backend est démarré.')
   }
 
-  let text
-  try {
-    text = await res.text()
-  } catch (cause) {
-    throw new ApiError(`Impossible de lire la réponse du serveur (${res.status})`, {
-      status: res.status,
-      cause,
-    })
-  }
-
+  const text = await res.text()
   let data = null
   if (text) {
     try {
@@ -59,11 +42,9 @@ async function request(method, path, body) {
 
   if (!res.ok) {
     if (res.status === 401 && token) onUnauthorized()
-    const message =
-      data?.message ||
-      (typeof data === 'string' ? data : '') ||
-      `Erreur ${res.status} sur ${method} /api${path}`
-    throw new ApiError(message, { status: res.status, body: data })
+    const err = new Error(data?.message || `Erreur ${res.status}`)
+    err.status = res.status
+    throw err
   }
   return data
 }

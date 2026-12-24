@@ -16,7 +16,6 @@ import java.util.List;
 @Path("/competitions")
 @RequestScoped
 @Transactional
-@Secured
 @Produces(MediaType.APPLICATION_JSON)
 public class CompetitionController {
 

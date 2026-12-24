@@ -2,27 +2,225 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+  h1 { @apply text-display-lg text-charcoal-900; }
+  h2 { @apply text-display-md text-charcoal-900; }
+  h3 { @apply text-display-sm text-charcoal-900; }
+  h4 { @apply text-h3 text-charcoal-900; }
+  p { @apply text-slate-600 leading-relaxed; }
+}
+
+@media (min-width: 1024px) {
+  body.role-sidebar-open > #root {
+    padding-left: 16rem;
+  }
+}
+
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition
-      disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
   }
-  .btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
-  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
-  .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
-  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
-  .btn-ghost-danger { @apply btn text-red-600 hover:bg-red-50; }
-  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-600 shadow-lg shadow-brand-500/25;
+  }
+  .btn-primary:hover {
+    @apply transform -translate-y-[1px] shadow-brand-500/35;
+  }
+  .btn-secondary {
+    @apply btn border border-charcoal-200 bg-white text-charcoal-700 hover:bg-charcoal-50 focus-visible:ring-charcoal-500;
+  }
+  .btn-outline {
+    @apply btn border border-charcoal-200 text-charcoal-700 bg-transparent hover:bg-charcoal-50 focus-visible:ring-charcoal-500;
+  }
+  .btn-ghost {
+    @apply btn text-charcoal-500 hover:bg-charcoal-100 hover:text-charcoal-900;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-600;
+  }
+  .btn-success {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-600;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-7 py-4 text-base;
+  }
 
   .input {
-    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm
-      placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+    @apply block w-full rounded-xl border border-charcoal-200 bg-white px-4 py-3 text-sm text-charcoal-900 shadow-sm placeholder:text-charcoal-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600 transition-colors;
   }
-  .label { @apply mb-1 block text-sm font-medium text-slate-700; }
-  .card { @apply rounded-lg border border-slate-200 bg-white shadow-sm; }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-charcoal-700;
+  }
+  .card {
+    @apply rounded-2xl border border-charcoal-100 bg-white shadow-card transition-all duration-200 hover:shadow-event;
+  }
+  .card-hover {
+    @apply card hover:border-brand-600/50;
+  }
 
-  .table-base { @apply min-w-full divide-y divide-slate-200 text-sm; }
-  .table-base th { @apply bg-slate-50 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
-  .table-base td { @apply px-4 py-3 align-middle text-slate-700; }
-  .table-base tbody tr { @apply hover:bg-slate-50; }
+  .table-base {
+    @apply min-w-full divide-y divide-charcoal-100 text-sm;
+  }
+  .table-base th {
+    @apply bg-charcoal-50 px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-charcoal-400;
+  }
+  .table-base td {
+    @apply px-5 py-4 align-middle text-charcoal-600;
+  }
+  .table-base tbody tr {
+    @apply hover:bg-charcoal-50 transition-colors;
+  }
+
+  .section {
+    @apply py-22 relative overflow-hidden;
+  }
+  .section-dark {
+    @apply section bg-navy-900 text-white;
+  }
+  .section-light {
+    @apply section bg-charcoal-50;
+  }
+  .section-inner {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-header {
+    @apply mb-12 text-center;
+  }
+  .section-header h2 {
+    @apply mb-3;
+  }
+  .section-header p {
+    @apply text-lg text-charcoal-400 max-w-2xl mx-auto;
+  }
+
+  .badge {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-valide { @apply badge bg-emerald-50 text-emerald-700 border border-emerald-100; }
+  .badge-en-attente { @apply badge bg-amber-50 text-amber-700 border border-amber-100; }
+  .badge-rejetee { @apply badge bg-rose-50 text-rose-700 border border-rose-100; }
+  .badge-terminee { @apply badge bg-charcoal-100 text-charcoal-600 border border-charcoal-200; }
+  .badge-soumis { @apply badge bg-indigo-50 text-indigo-700 border border-indigo-100; }
+  .badge-acceptee { @apply badge bg-emerald-50 text-emerald-700 border border-emerald-100; }
+  .badge-refusee { @apply badge bg-rose-50 text-rose-700 border border-rose-100; }
+
+  .number-badge {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-white text-sm font-mono font-bold;
+  }
+
+  .container-page {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors text-charcoal-600 hover:bg-charcoal-100 hover:text-charcoal-900;
+  }
+  .nav-link-active {
+    @apply nav-link bg-brand-600 text-white shadow-lg shadow-brand-500/30;
+  }
+
+  .toast {
+    @apply fixed bottom-6 right-6 z-50 flex w-80 max-w-[calc(100vw-1.5rem)] flex-col gap-3;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px;
+  }
+
+  /* Hide UI elements when printing */
+  header,
+  .fixed.top-0,
+  aside,
+  .fixed.inset-0.z-30,
+  .nav-link,
+  button,
+  .Spinner,
+  .ToastProvider,
+  .toast,
+  footer,
+  .PageHeader,
+  page-header,
+  [class*="btn"],
+  [class*="button"],
+  .text-brand-600:hover,
+  .hover\:bg-charcoal-100,
+  .hover\:text-brand-600,
+  .transition-all {
+    display: none !important;
+  }
+
+  /* Keep print button hidden too */
+  .btn-secondary {
+    display: none !important;
+  }
+
+  /* Show only main content */
+  main,
+  .container-page,
+  .section-inner,
+  .max-w-7xl {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Results cards - keep visible and clean */
+  .rounded-xl.border.border-charcoal-200.p-6 {
+    display: block !important;
+    visibility: visible !important;
+    border: 1px solid #cccccc !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+  }
+
+  /* Links - show URL in print for depot links */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 80%;
+    color: #666;
+  }
+
+  /* Remove hover effects on print */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Typography for print */
+  h1, h2, h3, h4 {
+    color: #000000 !important;
+    page-break-after: avoid;
+  }
+
+  p, span, div, td, th {
+    color: #000000 !important;
+  }
+
+  .text-charcoal-900, .text-charcoal-600, .text-charcoal-400 {
+    color: #000000 !important;
+  }
+
+  .text-brand-600 {
+    color: #000000 !important;
+  }
+
+  /* Backgrounds removed for clean print */
+  .bg-charcoal-50, .bg-white, .bg-brand-600, .bg-emerald-50 {
+    background: #ffffff !important;
+  }
+
+  .border-charcoal-200, .border-charcoal-100 {
+    border-color: #cccccc !important;
+  }
 }

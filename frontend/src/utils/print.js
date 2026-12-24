@@ -248,18 +248,22 @@ export function printEvaluationProjet(competition, projet, win = openPrintWindow
         'Description du projet',
         projet.description ? `<pre class="desc">${esc(projet.description)}</pre>` : '<p class="muted">Aucune description.</p>',
       ),
-      section(
-        'Membres de l’équipe',
-        table(
-          ['#', 'Nom complet', 'E-mail', 'Rôle'],
-          (projet.membres || []).map((m, i) => [
-            i + 1,
-            `${m.prenom} ${m.nom}`,
-            m.email,
-            m.id === projet.chefId ? 'Chef d’équipe' : 'Membre',
-          ]),
-        ),
-      ),
+      ...(projet.membres?.length
+        ? [
+            section(
+              'Membres de l’équipe',
+              table(
+                ['#', 'Nom complet', 'E-mail', 'Rôle'],
+                projet.membres.map((m, i) => [
+                  i + 1,
+                  `${m.prenom} ${m.nom}`,
+                  m.email,
+                  m.id === projet.chefId ? 'Chef d’équipe' : 'Membre',
+                ]),
+              ),
+            ),
+          ]
+        : []),
       section(
         'Évaluations des jurys',
         table(['Jury', 'Note', 'Commentaire', 'Date'], evaluations, 'Aucune évaluation enregistrée pour ce projet.') +
@@ -270,13 +274,25 @@ export function printEvaluationProjet(competition, projet, win = openPrintWindow
   })
 }
 
-export function printResultatsCompetition(competition, classement, win = openPrintWindow()) {
+export function printResultatsCompetition(competition, classement, win = openPrintWindow(), options = {}) {
+  const { hideScores = false } = options
   const evalues = (classement || []).filter((p) => p.noteFinale != null)
+  const headers = hideScores
+    ? ['Rang', 'Projet', 'Équipe', 'Évaluations']
+    : ['Rang', 'Projet', 'Équipe', 'Note finale', 'Évaluations']
   const rows = (classement || []).map((p) => [
     p.rang ?? '—',
     p.titre,
     p.equipeNom,
-    { html: p.noteFinale != null ? `<span class="note">${esc(Number(p.noteFinale).toFixed(2))} / 20</span>` : '<span class="muted">Non évalué</span>' },
+    ...(hideScores
+      ? []
+      : [
+          {
+            html: p.noteFinale != null
+              ? `<span class="note">${esc(Number(p.noteFinale).toFixed(2))} / 20</span>`
+              : '<span class="muted">Non évalué</span>',
+          },
+        ]),
     p.nbEvaluations,
   ])
 
@@ -294,7 +310,7 @@ export function printResultatsCompetition(competition, classement, win = openPri
     sections: [
       section(
         'Classement',
-        table(['Rang', 'Projet', 'Équipe', 'Note finale', 'Évaluations'], rows, 'Aucun projet soumis pour cette compétition.'),
+        table(headers, rows, 'Aucun projet soumis pour cette compétition.'),
       ),
     ],
     footer: 'Résultats de la compétition — DevChallenge',

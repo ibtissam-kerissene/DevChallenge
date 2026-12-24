@@ -39,9 +39,6 @@ Cette migration est idempotente : elle crée ou remet à jour les comptes de tes
 | Jury | jury@gmail.com | 12345678 |
 | Organisateur | organisateur@gmail.com | 12345678 |
 
-Les anciens comptes `@devchallenge.local` ne sont plus créés automatiquement. `SEED_DEMO=true` reste disponible
-pour générer les anciennes données de démonstration sur une base totalement vide.
-
 Réinitialiser la base Docker : `docker compose down -v` puis `docker compose up -d`.
 
 ## Développement local (sans Docker pour le front)

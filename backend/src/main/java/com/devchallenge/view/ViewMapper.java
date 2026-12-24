@@ -57,6 +57,8 @@ public final class ViewMapper {
         d.equipeNom = p.getEquipe().getNom();
         d.dateSoumission = p.getDateSoumission();
         d.dateModification = p.getDateModification();
+        d.noteFinale = p.calculerNoteFinale();
+        d.nbEvaluations = p.getEvaluations().size();
         return d;
     }
 
@@ -73,6 +75,12 @@ public final class ViewMapper {
                 .filter(e -> e.getJury().getId().equals(juryId))
                 .findFirst()
                 .ifPresent(e -> d.maEvaluation = evaluation(e));
+        d.evaluations = p.getEvaluations().stream()
+                .sorted(Comparator.comparing(Evaluation::getDateEvaluation)
+                        .thenComparing(e -> e.getJury().getNom()))
+                .map(ViewMapper::evaluation).toList();
+        d.noteFinale = p.calculerNoteFinale();
+        d.nbEvaluations = p.getEvaluations().size();
         return d;
     }
 
