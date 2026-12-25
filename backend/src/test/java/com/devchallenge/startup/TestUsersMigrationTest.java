@@ -14,22 +14,22 @@ class TestUsersMigrationTest {
     @Test
     void migrationContientLesQuatreComptes() throws Exception {
         String sql = lecture();
-        assertTrue(sql.contains("'ADMIN', 'Ibtissam', 'Test', 'ibtissam@gmail.com'"));
-        assertTrue(sql.contains("'PARTICIPANT', 'Omar', 'Test', 'omar@gmail.com'"));
-        assertTrue(sql.contains("'JURY', 'Jury', 'Test', 'jury@gmail.com'"));
-        assertTrue(sql.contains("'ORGANISATEUR', 'Organisateur', 'Test', 'organisateur@gmail.com'"));
+        assertTrue(sql.contains("'ADMIN', 'Admin', 'ENSIASD', 'ENSIASD@admin.com'"));
+        assertTrue(sql.contains("'PARTICIPANT', 'Participant', 'ENSIASD', 'ENSIASD@PARTICIPANT.com'"));
+        assertTrue(sql.contains("'JURY', 'Jury', 'ENSIASD', 'ENSIASD@JURY.com'"));
+        assertTrue(sql.contains("'ORGANISATEUR', 'Organisateur', 'ENSIASD', 'ENSIASD@ORGANISATEUR.com'"));
         assertTrue(sql.contains("ON CONFLICT (email) DO UPDATE"), "la migration doit être rejouable");
     }
 
     @Test
-    void motDePasse12345678EstValidePourLaMigration() throws Exception {
+    void motDePasseENSIASD2026EstValidePourLaMigration() throws Exception {
         String hash = lecture().lines()
                 .filter(ligne -> ligne.contains("pbkdf2$"))
                 .findFirst()
                 .orElseThrow()
                 .replaceAll(".*'(pbkdf2\\$[^']+)'.*", "$1");
 
-        assertTrue(PasswordHasher.verify("12345678", hash));
+        assertTrue(PasswordHasher.verify("ENSIASD2026", hash));
         assertFalse(PasswordHasher.verify("mauvais-mot-de-passe", hash));
     }
 

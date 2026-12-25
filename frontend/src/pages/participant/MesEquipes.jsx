@@ -209,9 +209,7 @@ function EquipeCard({ equipe: e, reload }) {
                   </button>
                 </div>
               )}
-              {ouvert && e.projet.statut === 'VALIDE' && (
-                <p className="mt-3 text-xs text-charcoal-500">Toute modification renvoie le projet en validation.</p>
-              )}
+
             </div>
           ) : e.statut !== 'VALIDEE' ? (
             <div className="mt-2">

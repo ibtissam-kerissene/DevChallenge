@@ -357,15 +357,6 @@ function ProjetsTab({ competition }) {
                   </td>
                   <td>
                     <div className="flex justify-end gap-2">
-                      {p.statut !== 'VALIDE' && (
-                        <button
-                          className="btn-success btn-sm"
-                          disabled={busy}
-                          onClick={() => run(() => api.put(`/organisateur/projets/${p.id}/valider`), { success: 'Projet validé', after: reload })}
-                        >
-                          Valider
-                        </button>
-                      )}
                       <button className="btn-secondary btn-sm" onClick={() => imprimerEvaluation(p)}>
                         Fiche d’évaluation
                       </button>

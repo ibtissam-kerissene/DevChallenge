@@ -104,7 +104,7 @@ public class AdminService {
         return p;
     }
 
-    private Competition competition(Long id) {
+    public Competition competition(Long id) {
         return Check.trouve(competitionDao.find(id), "Compétition introuvable");
     }
 

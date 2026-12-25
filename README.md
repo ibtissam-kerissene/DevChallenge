@@ -34,10 +34,10 @@ Cette migration est idempotente : elle crée ou remet à jour les comptes de tes
 
 | Rôle | E-mail | Mot de passe |
 |---|---|---|
-| Admin | ibtissam@gmail.com | 12345678 |
-| Participant | omar@gmail.com | 12345678 |
-| Jury | jury@gmail.com | 12345678 |
-| Organisateur | organisateur@gmail.com | 12345678 |
+| Admin | ENSIASD@admin.com | ENSIASD2026 |
+| Participant | ENSIASD@PARTICIPANT.com | ENSIASD2026 |
+| Jury | ENSIASD@JURY.com | ENSIASD2026 |
+| Organisateur | ENSIASD@ORGANISATEUR.com | ENSIASD2026 |
 
 Réinitialiser la base Docker : `docker compose down -v` puis `docker compose up -d`.
 

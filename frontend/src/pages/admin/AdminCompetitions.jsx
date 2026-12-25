@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api } from '../../api/client'
 import {
   Alert,
@@ -57,7 +58,7 @@ export default function AdminCompetitions() {
       ) : (
         <div className="grid gap-4">
           {data.map((c) => (
-            <div key={c.id} className="card-hover p-6">
+            <Link key={c.id} to={`/admin/competitions/${c.id}`} className="card-hover block p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -94,7 +95,7 @@ export default function AdminCompetitions() {
                     <button
                       className="btn-success btn-sm"
                       disabled={busy}
-                      onClick={() => run(() => api.put(`/admin/competitions/${c.id}/valider`), { success: 'Compétition validée', after: reload })}
+                      onClick={(e) => { e.preventDefault(); e.stopPropagation(); run(() => api.put(`/admin/competitions/${c.id}/valider`), { success: 'Compétition validée', after: reload }) }}
                     >
                       Valider
                     </button>
@@ -103,12 +104,12 @@ export default function AdminCompetitions() {
                     <button
                       className="btn-secondary btn-sm"
                       disabled={busy}
-                      onClick={() =>
-                        run(() => api.put(`/admin/competitions/${c.id}/rejeter`), {
+                      onClick={(e) =>
+                        { e.preventDefault(); e.stopPropagation(); run(() => api.put(`/admin/competitions/${c.id}/rejeter`), {
                           confirm: `Rejeter « ${c.titre} » ?`,
                           success: 'Compétition rejetée',
                           after: reload,
-                        })
+                        }) }
                       }
                     >
                       Rejeter
@@ -117,19 +118,19 @@ export default function AdminCompetitions() {
                   <button
                     className="btn-danger btn-sm"
                     disabled={busy}
-                    onClick={() =>
-                      run(() => api.del(`/admin/competitions/${c.id}`), {
+                    onClick={(e) =>
+                      { e.preventDefault(); e.stopPropagation(); run(() => api.del(`/admin/competitions/${c.id}`), {
                         confirm: `Supprimer définitivement « ${c.titre} » et toutes ses données ?`,
                         success: 'Compétition supprimée',
                         after: reload,
-                      })
+                      }) }
                     }
                   >
                     Supprimer
                   </button>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

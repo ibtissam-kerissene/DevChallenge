@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../api/client'
+import { useAuth } from '../../context/AuthContext'
 import PublicHeader from '../../components/layout/PublicHeader'
 import Footer from '../../components/layout/Footer'
 import {
@@ -118,6 +119,7 @@ const FAQ_ITEMS = [
 const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '—')
 
 export default function Home() {
+  const { user } = useAuth()
   const { data, loading } = useFetch(() => api.get('/competitions'), [])
   const [activeFaq, setActiveFaq] = useState(-1)
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 })
@@ -193,9 +195,11 @@ export default function Home() {
               <Link to="/competitions" className="btn-primary btn-lg w-full sm:w-auto">
                 Explorer les événements
               </Link>
-              <Link to="/register" className="btn-outline btn-lg w-full sm:w-auto">
-                Créer un compte
-              </Link>
+              {!user && (
+                <Link to="/register" className="btn-outline btn-lg w-full sm:w-auto">
+                  Créer un compte
+                </Link>
+              )}
             </div>
           </div>
 

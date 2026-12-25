@@ -34,6 +34,12 @@ public class AdminController {
         return ViewMapper.list(service.competitions(statut), ViewMapper::competition);
     }
 
+    @GET
+    @Path("/competitions/{id}")
+    public CompetitionDto competition(@PathParam("id") Long id) {
+        return ViewMapper.competition(service.competition(id));
+    }
+
     @PUT
     @Path("/competitions/{id}/valider")
     public CompetitionDto validerCompetition(@PathParam("id") Long id) {

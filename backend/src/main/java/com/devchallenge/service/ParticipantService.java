@@ -271,7 +271,7 @@ public class ParticipantService {
         Projet p = new Projet();
         EquipeOps.appliquerProjetParticipant(p, e, req);
         p.setEquipe(e);
-        p.setStatut(StatutProjet.SOUMIS);
+        p.setStatut(StatutProjet.VALIDE);
         projetDao.persist(p);
         e.setProjet(p);
         return p;
@@ -280,7 +280,6 @@ public class ParticipantService {
     public Projet modifierProjet(Long pid, Long projetId, ProjetRequest req) {
         Projet p = monProjet(pid, projetId);
         EquipeOps.appliquerLienProjet(p, req);
-        p.setStatut(StatutProjet.SOUMIS);
         p.setDateModification(LocalDateTime.now());
         return p;
     }

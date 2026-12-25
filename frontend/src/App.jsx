@@ -5,6 +5,7 @@ import { homeFor, useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import AdminCompetitions from './pages/admin/AdminCompetitions'
+import AdminCompetitionDetail from './pages/admin/AdminCompetitionDetail'
 import AdminOrganisateurs from './pages/admin/AdminOrganisateurs'
 import AdminParticipants from './pages/admin/AdminParticipants'
 import OrgCompetitions from './pages/organisateur/OrgCompetitions'
@@ -51,6 +52,7 @@ export default function App() {
 
       {/* Authenticated routes */}
       <Route path="/admin/competitions/:id/resultats" element={guard(['ADMIN'], <ResultatsFinale />)} />
+      <Route path="/admin/competitions/:id" element={guard(['ADMIN'], <AdminCompetitionDetail />)} />
       <Route path="/admin/competitions" element={guard(['ADMIN'], <AdminCompetitions />)} />
       <Route path="/admin/organisateurs" element={guard(['ADMIN'], <AdminOrganisateurs />)} />
       <Route path="/admin/participants" element={guard(['ADMIN'], <AdminParticipants />)} />
