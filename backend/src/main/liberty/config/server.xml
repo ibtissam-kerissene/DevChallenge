@@ -10,7 +10,7 @@
     <variable name="DB_USER" defaultValue="postgres"/>
     <variable name="DB_PASSWORD" defaultValue="2212"/>
 
-    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443"/>
+    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="${env.PORT}" httpsPort="-1"/>
 
     <library id="postgresLib">
         <fileset dir="${server.config.dir}/lib" includes="*.jar"/>
