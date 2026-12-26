@@ -8,7 +8,7 @@
     <variable name="DB_PORT" defaultValue="5432"/>
     <variable name="DB_NAME" defaultValue="devchallenge"/>
     <variable name="DB_USER" defaultValue="postgres"/>
-    <variable name="DB_PASSWORD" defaultValue="2212"/>
+    <variable name="DB_PASSWORD" defaultValue=""/>
 
     <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="${env.PORT}" httpsPort="-1"/>
 
