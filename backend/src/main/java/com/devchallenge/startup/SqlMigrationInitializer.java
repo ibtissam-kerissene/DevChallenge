@@ -25,6 +25,7 @@ public class SqlMigrationInitializer {
     private static final Logger LOG = Logger.getLogger(SqlMigrationInitializer.class.getName());
 
     private static final String[] MIGRATIONS = {
+        "/db/migration/V0__schema.sql",
         "/db/migration/V1__test_users.sql"
     };
 
